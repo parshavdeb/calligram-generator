@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calligram Maker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>Calligram Maker</h1>
+        <p class="subtitle">Create text art from an image and your poem or sentences.</p>
+
+        <label class="field">
+          <span>1) Upload image</span>
+          <input id="imageInput" type="file" accept="image/*" />
+        </label>
+
+        <label class="field">
+          <span>2) Enter poem / text</span>
+          <textarea id="textInput" rows="7" placeholder="Paste your poem or sentence here..."></textarea>
+        </label>
+
+        <div class="controls">
+          <label>
+            Columns
+            <input id="colsInput" type="number" min="20" max="300" value="120" />
+          </label>
+          <label>
+            Contrast
+            <input id="contrastInput" type="range" min="0.5" max="2" step="0.05" value="1" />
+          </label>
+          <label>
+            Threshold
+            <input id="thresholdInput" type="range" min="0" max="255" value="175" />
+          </label>
+          <label class="checkbox">
+            <input id="invertInput" type="checkbox" /> Invert shape
+          </label>
+        </div>
+
+        <div class="buttons">
+          <button id="generateBtn">Generate Calligram</button>
+          <button id="downloadBtn" disabled>Download .txt</button>
+        </div>
+      </section>
+
+      <section class="output-wrap">
+        <h2>Output</h2>
+        <pre id="output" aria-live="polite">Your calligram will appear here.</pre>
+      </section>
+    </main>
+
+    <canvas id="workCanvas" hidden></canvas>
+    <script src="script.js"></script>
+  </body>
+</html>
